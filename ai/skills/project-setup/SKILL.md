@@ -29,6 +29,16 @@ Invoke: `project-setup`. `project-setup check` only reports what is empty or out
 
 **Placeholders.** In the body of a rule or skill, `{key}` stays as written: readers look it up in the profile. In a rule's frontmatter `paths` line the tool reads the text literally, so setup replaces `{source_globs}` there with the real globs.
 
+**Tools.** The `tool=` line of `.context/kit.lock` lists the tools the kit was installed for. Each has its own rules folder and its own name for the frontmatter line that holds a rule's globs; wherever this skill says `paths`, use that tool's line:
+
+| Tool | Rules folder | Globs line |
+|---|---|---|
+| `claude` | `.claude/rules/*.md` | `paths` |
+| `cursor` | `.cursor/rules/*.mdc` | `globs`, with `alwaysApply: false` |
+| `codex`, `antigravity` | `.agents/rules/*.md` | `globs`, with `trigger: glob` |
+
+Keep the other frontmatter lines the installer wrote. With more than one rules folder, fill the rules in the first one in this table's order, write that path in the `architecture_rule` and `test_rule` rows, then give each other folder the same body under its own frontmatter. A new topic rule goes in every rules folder.
+
 **Template headers.** Each template starts with a block that explains how to use it (a "(template)" heading or a SETUP NOTE comment). Drop that block from the filled file.
 
 If one of the files in this table is missing, stop and tell the user the install is incomplete. Do not recreate it from memory.

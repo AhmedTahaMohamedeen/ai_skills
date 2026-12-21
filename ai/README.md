@@ -2,7 +2,7 @@
 
 Rules, skills, context files and doc templates that make a coding agent work the same way in every project. The kit is stack-neutral: after install, the `project-setup` skill fills it from the project's own code.
 
-Works with Claude Code and Cursor.
+Works with Claude Code, Cursor, Codex and Antigravity.
 
 ## What is in the kit
 
@@ -10,12 +10,25 @@ Works with Claude Code and Cursor.
 |---|---|---|
 | `AGENTS.md` | `AGENTS.md` | the agent map: which file to read for which task |
 | `context/` | `.context/` | the project profile, the architecture briefing and the topic templates |
-| `rules/` | `.claude/rules/` or `.cursor/rules/` | architecture, testing, README and release-packet rules |
-| `skills/` | `.claude/skills/` or `.cursor/skills/` | the release pipeline and the setup, README and test skills |
+| `rules/` | the tool's rules folder (see **Tools**) | architecture, testing, README and release-packet rules |
+| `skills/` | the tool's skills folder (see **Tools**) | the release pipeline and the setup, README and test skills |
 | `docs/` | `docs/` | templates for feature docs and version packets |
 | `stacks/` | `.context/_templates/stacks/` | ready structures for android, flutter, web and backend |
 
 `install.sh`, `VERSION` and this file stay in the kit.
+
+### Tools
+
+| `--tool` | Rules | Skills | How a rule is loaded |
+|---|---|---|---|
+| `claude` | `.claude/rules/*.md` | `.claude/skills/` | by the `paths` line in its frontmatter |
+| `cursor` | `.cursor/rules/*.mdc` | `.cursor/skills/` | by the `globs` line in its frontmatter |
+| `antigravity` | `.agents/rules/*.md` | `.agents/skills/` | by `trigger: glob` and the `globs` line in its frontmatter |
+| `codex` | `.agents/rules/*.md` | `.agents/skills/` | Codex has no path-scoped rules; it opens the rule that the `AGENTS.md` map names for the task |
+
+Codex and Antigravity read the same `.agents/` folder, so installing either one serves both. Every tool reads `AGENTS.md`.
+
+Name several tools with commas: `--tool claude,codex`. `both` is `claude,cursor`. `all` is every tool.
 
 ## All commands
 
@@ -41,7 +54,10 @@ Keep the leading `/` in `/tmp/ai-kit`. Without it the kit lands inside the proje
 | See what would be installed, without writing | `/tmp/ai-kit/ai/install.sh --dry-run` |
 | Install for Claude Code | `/tmp/ai-kit/ai/install.sh --tool claude` |
 | Install for Cursor | `/tmp/ai-kit/ai/install.sh --tool cursor` |
-| Install for both | `/tmp/ai-kit/ai/install.sh --tool both` |
+| Install for Codex | `/tmp/ai-kit/ai/install.sh --tool codex` |
+| Install for Antigravity | `/tmp/ai-kit/ai/install.sh --tool antigravity` |
+| Install for several tools | `/tmp/ai-kit/ai/install.sh --tool claude,codex` |
+| Install for every tool | `/tmp/ai-kit/ai/install.sh --tool all` |
 | Install into another folder | `/tmp/ai-kit/ai/install.sh --tool claude /path/to/project` |
 | Install although the project has uncommitted changes or no commit yet | `/tmp/ai-kit/ai/install.sh --tool claude --force` |
 | Show the installer's options | `/tmp/ai-kit/ai/install.sh --help` |
@@ -55,9 +71,11 @@ Keep the leading `/` in `/tmp/ai-kit`. Without it the kit lands inside the proje
 | See what an update would change | `/tmp/ai-kit/ai/install.sh --update --dry-run` |
 | Update the project | `/tmp/ai-kit/ai/install.sh --update` |
 | Update although the project has uncommitted changes | `/tmp/ai-kit/ai/install.sh --update --force` |
+| Add a tool to an installed project | `/tmp/ai-kit/ai/install.sh --update --tool claude,codex` |
 | See which version the project has | `sed -n 2p .context/kit.lock` |
+| See which tools the project has | `sed -n 3p .context/kit.lock` |
 
-An update keeps the tool chosen at install; pass `--tool` only to change it.
+An update keeps the tools chosen at install. Pass `--tool` only to change them, and name the full list: a tool you leave out is no longer updated, and its files are listed for you to delete by hand.
 
 ### In the agent: setup
 
@@ -101,7 +119,7 @@ You need `git` and `bash`. The project must be a git repository with no uncommit
    /tmp/ai-kit/ai/install.sh --tool claude
    ```
 
-   `--tool` is `claude` (default), `cursor` or `both`. Add `--dry-run` to see the list of files without writing anything.
+   `--tool` is `claude` (default), `cursor`, `codex`, `antigravity`, a comma-separated list of them, `both` or `all`; see **Tools**. Add `--dry-run` to see the list of files without writing anything.
 
 3. Review the changes and commit them.
 
@@ -154,7 +172,7 @@ The installer records what it wrote in `.context/kit.lock` (the kit version and 
 
 Then run `project-setup check` in the agent. It reports what the new version expects that the project does not have yet, and writes nothing.
 
-`project-setup` writes the real globs into the `paths` line of the `feature-readme` rule. That counts as a change in the project, so an update skips that file and lists it.
+`project-setup` writes the real globs into the `paths` line (`globs` in Cursor and `.agents/`) of the `feature-readme` rule. That counts as a change in the project, so an update skips that file and lists it.
 
 ## Use
 

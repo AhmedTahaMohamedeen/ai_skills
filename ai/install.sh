@@ -3,12 +3,15 @@
 #
 #   install.sh [options] [project-dir]
 #
-#   --tool claude|cursor|both   where rules and skills go (default: claude)
-#   --update                    update a project that already has the kit
-#   --dry-run                   print what would happen; write nothing
-#   --force                     skip the clean-git-tree check
-#   -h, --help                  show this text
+#   --tool <list>   where rules and skills go (default: claude). One or more of
+#                   claude, cursor, codex, antigravity, separated by commas.
+#                   "both" is claude,cursor; "all" is every tool.
+#   --update        update a project that already has the kit
+#   --dry-run       print what would happen; write nothing
+#   --force         skip the clean-git-tree check
+#   -h, --help      show this text
 #
+# claude → .claude/   cursor → .cursor/   codex and antigravity → .agents/
 # The script only copies files. It makes no branch and no commit.
 # After a first install, open the agent in the project and run: project-setup
 
@@ -17,13 +20,13 @@ set -euo pipefail
 KIT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 LOCK_REL=".context/kit.lock"
 
-TOOL="claude"
+TOOL=""
 MODE="install"
 DRY=0
 FORCE=0
 TARGET="."
 
-usage() { sed -n '2,13p' "$0" | sed 's/^# \{0,1\}//'; }
+usage() { sed -n '2,16p' "$0" | sed 's/^# \{0,1\}//'; }
 die() { echo "error: $*" >&2; exit 1; }
 
 while [ $# -gt 0 ]; do
@@ -39,7 +42,36 @@ while [ $# -gt 0 ]; do
   esac
 done
 
-case "$TOOL" in claude|cursor|both) ;; *) die "--tool must be claude, cursor or both" ;; esac
+# Sets HAS_CLAUDE, HAS_CURSOR, HAS_CODEX and HAS_ANTIGRAVITY from a --tool value,
+# and rewrites TOOL as the same list in a fixed order.
+set_tools() {
+  HAS_CLAUDE=0; HAS_CURSOR=0; HAS_CODEX=0; HAS_ANTIGRAVITY=0
+  local item rest="$1,"
+  [ -n "$1" ] || die "--tool needs a value"
+  while [ -n "$rest" ]; do
+    item="${rest%%,*}"; rest="${rest#*,}"
+    case "$item" in
+      claude) HAS_CLAUDE=1 ;;
+      cursor) HAS_CURSOR=1 ;;
+      codex) HAS_CODEX=1 ;;
+      antigravity) HAS_ANTIGRAVITY=1 ;;
+      both) HAS_CLAUDE=1; HAS_CURSOR=1 ;;
+      all) HAS_CLAUDE=1; HAS_CURSOR=1; HAS_CODEX=1; HAS_ANTIGRAVITY=1 ;;
+      *) die "--tool takes claude, cursor, codex, antigravity, both or all, separated by commas (got: '$item')" ;;
+    esac
+  done
+  TOOL=""
+  [ "$HAS_CLAUDE" -eq 1 ] && TOOL="$TOOL,claude"
+  [ "$HAS_CURSOR" -eq 1 ] && TOOL="$TOOL,cursor"
+  [ "$HAS_CODEX" -eq 1 ] && TOOL="$TOOL,codex"
+  [ "$HAS_ANTIGRAVITY" -eq 1 ] && TOOL="$TOOL,antigravity"
+  TOOL="${TOOL#,}"
+  # Codex and Antigravity read the same folder.
+  HAS_AGENTS=0
+  if [ "$HAS_CODEX" -eq 1 ] || [ "$HAS_ANTIGRAVITY" -eq 1 ]; then HAS_AGENTS=1; fi
+}
+
+[ -z "$TOOL" ] || set_tools "$TOOL"
 
 [ -d "$TARGET" ] || die "project folder not found: $TARGET"
 TARGET="$(cd "$TARGET" && pwd)"
@@ -64,11 +96,13 @@ if [ "$MODE" = "install" ] && [ -f "$LOCK" ]; then
 fi
 if [ "$MODE" = "update" ]; then
   [ -f "$LOCK" ] || die "no $LOCK_REL in the project. Run without --update for a first install."
-  if [ "$TOOL" = "claude" ]; then
-    locked_tool="$(grep '^tool=' "$LOCK" | cut -d= -f2)"
-    [ -n "$locked_tool" ] && TOOL="$locked_tool"
+  # An update keeps the tools chosen at install unless --tool is passed.
+  if [ -z "$TOOL" ]; then
+    locked_tool="$(grep '^tool=' "$LOCK" | cut -d= -f2 || true)"
+    [ -z "$locked_tool" ] || set_tools "$locked_tool"
   fi
 fi
+[ -n "$TOOL" ] || set_tools "claude"
 
 # --- helpers -----------------------------------------------------------------
 
@@ -99,6 +133,20 @@ to_cursor_rule() {
   ' "$1"
 }
 
+# Antigravity reads `trigger` and `globs` in `.agents/rules/*.md`. Codex has no
+# path-scoped rules: it reaches the same files through the map in AGENTS.md.
+to_agents_rule() {
+  awk '
+    NR == 1 && $0 == "---" { fm = 1; print; next }
+    fm && $0 == "---" { if (!trig) print "trigger: model_decision"; fm = 0; print; next }
+    fm && /^paths:/ {
+      v = $0; sub(/^paths:[ \t]*/, "", v); gsub(/"/, "", v)
+      print "trigger: glob"; print "globs: \"" v "\""; trig = 1; next
+    }
+    { print }
+  ' "$1"
+}
+
 # Prints one line per file to place: <kit path>|<project path>|<convert>
 plan() {
   ( cd "$KIT_DIR" && find AGENTS.md context docs rules skills stacks -type f ! -name '.DS_Store' | LC_ALL=C sort ) |
@@ -109,16 +157,23 @@ plan() {
       stacks/*)   echo "$p|.context/_templates/stacks/${p#stacks/}|" ;;
       docs/*)     echo "$p|$p|" ;;
       rules/*)
-        if [ "$TOOL" != "cursor" ]; then echo "$p|.claude/$p|"; fi
-        if [ "$TOOL" != "claude" ]; then
+        if [ "$HAS_CLAUDE" -eq 1 ]; then echo "$p|.claude/$p|"; fi
+        if [ "$HAS_CURSOR" -eq 1 ]; then
           case "$p" in
             *.md) echo "$p|.cursor/${p%.md}.mdc|cursor" ;;
             *)    echo "$p|.cursor/$p|" ;;
           esac
+        fi
+        if [ "$HAS_AGENTS" -eq 1 ]; then
+          case "$p" in
+            *.md) echo "$p|.agents/$p|agents" ;;
+            *)    echo "$p|.agents/$p|" ;;
+          esac
         fi ;;
       skills/*)
-        if [ "$TOOL" != "cursor" ]; then echo "$p|.claude/$p|"; fi
-        if [ "$TOOL" != "claude" ]; then echo "$p|.cursor/$p|"; fi ;;
+        if [ "$HAS_CLAUDE" -eq 1 ]; then echo "$p|.claude/$p|"; fi
+        if [ "$HAS_CURSOR" -eq 1 ]; then echo "$p|.cursor/$p|"; fi
+        if [ "$HAS_AGENTS" -eq 1 ]; then echo "$p|.agents/$p|"; fi ;;
     esac
   done
 }
@@ -152,8 +207,11 @@ i=0
 while IFS='|' read -r src dest convert; do
   i=$((i + 1))
   rendered="$TMP/r$i"
-  if [ "$convert" = "cursor" ]; then to_cursor_rule "$KIT_DIR/$src" > "$rendered"
-  else cp "$KIT_DIR/$src" "$rendered"; fi
+  case "$convert" in
+    cursor) to_cursor_rule "$KIT_DIR/$src" > "$rendered" ;;
+    agents) to_agents_rule "$KIT_DIR/$src" > "$rendered" ;;
+    *)      cp "$KIT_DIR/$src" "$rendered" ;;
+  esac
   new_sha="$(sha "$rendered")"
   exists=0; [ -f "$TARGET/$dest" ] && exists=1
 

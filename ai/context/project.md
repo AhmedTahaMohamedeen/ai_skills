@@ -41,6 +41,7 @@ Notes:
 - `test_command_all` runs every automated test that needs no device, emulator or running backend, across all features and modules. `release-review` and `unit-tests` run it to catch a change that breaks another feature. `none` when the project has no tests.
 - `device_test_command` runs the tests that need a device, an emulator or a running backend (instrumented, end-to-end). `none` when the project has none. No skill runs it unasked.
 - `test_example` is one existing test whose shape new tests should follow.
+- `architecture_rule` and `test_rule` sit in the rules folder of the tool the kit was installed for: `.claude/rules/`, `.cursor/rules/` (`.mdc` files) or `.agents/rules/` (Codex and Antigravity).
 - `test_rule` is the installed testing rule: test levels, doubles, naming. Skills read it when they plan, write or review tests.
 - `local_only_files` are machine-local files that reviews ignore and never edit.
 - `review_focus` lists the mistakes this stack makes most often, separated by semicolons. `release-review` checks them in every review. `project-setup` copies it from the stack's preset and does not ask about it. Add a line when the same mistake shows up in the project more than once; remove one that does not apply.
