@@ -46,6 +46,7 @@ Tools: `flutter_test` only. Bloc states are collected from `bloc.stream`.
 ## 5. Determinism
 
 - No real network, clock, randomness or `Future.delayed`. Control pending work with a `Completer` in the fake.
+- A test that needs time to pass (a timeout, a debounce) runs under `testWidgets` and moves its fake clock with `tester.pump(duration)`, also in a package with no widgets.
 - Widget tests: `await getIt.reset()` in `setUp`, register fakes, use `SharedPreferences.setMockInitialValues`.
 - Tests pass in any order and when run alone.
 

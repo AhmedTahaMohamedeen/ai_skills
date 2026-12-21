@@ -29,6 +29,7 @@ Copy to `docs/features/<name>/updates/<packet>/fix.md` with the **release-fix** 
 
 - Build check: (what it printed; nothing beyond the baseline)
 - Feature tests: <n> passed, <f> failed (before the fix: <n> passed)
+- (Only when the fix touched another unit) <unit> tests: <n> passed, <f> failed (before the fix: <n> passed)
 
 ## Living docs
 

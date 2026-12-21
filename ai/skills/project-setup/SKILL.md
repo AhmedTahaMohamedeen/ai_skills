@@ -37,7 +37,7 @@ Invoke: `project-setup`. `project-setup check` only reports what is empty or out
 | `cursor` | `.cursor/rules/*.mdc` | `globs`, with `alwaysApply: false` |
 | `codex`, `antigravity` | `.agents/rules/*.md` | `globs`, with `trigger: glob` |
 
-Keep the other frontmatter lines the installer wrote. With more than one rules folder, fill the rules in the first one in this table's order, write that path in the `architecture_rule` and `test_rule` rows, then give each other folder the same body under its own frontmatter. A new topic rule goes in every rules folder.
+Keep the other frontmatter lines the installer wrote. With more than one rules folder, fill the rules in the first one in this table's order, write that path in the `architecture_rule` and `test_rule` rows, then give each other folder the same body under its own frontmatter. A new topic rule goes in every rules folder. In the report, name the kit's `install.sh --sync-rules` as the way to repeat this copy after a later edit. The installer does this copy itself when a tool is added after setup; a rule in another folder that still has `<fill>` prompts or `{source_globs}` in its frontmatter was missed, so in `check` mode report it.
 
 **Template headers.** Each template starts with a block that explains how to use it (a "(template)" heading or a SETUP NOTE comment). Drop that block from the filled file.
 

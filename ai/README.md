@@ -72,8 +72,13 @@ Keep the leading `/` in `/tmp/ai-kit`. Without it the kit lands inside the proje
 | Update the project | `/tmp/ai-kit/ai/install.sh --update` |
 | Update although the project has uncommitted changes | `/tmp/ai-kit/ai/install.sh --update --force` |
 | Add a tool to an installed project | `/tmp/ai-kit/ai/install.sh --update --tool claude,codex` |
+| Copy edited rules to the other tools' folders | `/tmp/ai-kit/ai/install.sh --sync-rules` |
 | See which version the project has | `sed -n 2p .context/kit.lock` |
 | See which tools the project has | `sed -n 3p .context/kit.lock` |
+
+A tool added after `project-setup` gets the project's filled rules, not the kit's empty ones: the installer copies each rule from the folder of a tool that already has it and rewrites only the frontmatter. Skills are the same files for every tool.
+
+With more than one tool, each rule exists once per tool, and an edit to one copy does not reach the others. After a rule is edited (by `project-setup` or by hand), `--sync-rules` copies the rules of the first tool's folder (`.claude/`, then `.cursor/`, then `.agents/`) to the other folders, each in its own frontmatter. It touches no other file and needs no clean tree.
 
 An update keeps the tools chosen at install. Pass `--tool` only to change them, and name the full list: a tool you leave out is no longer updated, and its files are listed for you to delete by hand.
 
@@ -144,6 +149,8 @@ The installer does the same thing for both. The difference is in `project-setup`
 | Has code | a preset | The preset is the structure for new features. Existing code stays where it is and is recorded under "Patterns in use". |
 
 The user makes this choice, not the agent. Nothing is moved or renamed in any of the three.
+
+A new project's profile, rules and briefing describe an app with no features. After the first feature is reported, run `project-setup` again: it compares them with the code and lists what to refresh.
 
 For a project with code, two more runs are useful after setup: `unit-readme all` writes the unit READMEs, and `unit-tests check` lists behavior that has no test.
 
