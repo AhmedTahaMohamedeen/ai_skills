@@ -17,14 +17,82 @@ Works with Claude Code and Cursor.
 
 `install.sh`, `VERSION` and this file stay in the kit.
 
+## All commands
+
+Terminal commands are run from the project's root unless the line says otherwise. Agent commands are typed in the agent's chat, in the project.
+
+### Get the kit
+
+| Goal | Command |
+|---|---|
+| Download the latest kit | `git clone --depth 1 https://github.com/AhmedTahaMohamedeen/ai_skills.git /tmp/ai-kit` |
+| Download one tagged version | `git clone --depth 1 --branch v<version> https://github.com/AhmedTahaMohamedeen/ai_skills.git /tmp/ai-kit` |
+| Refresh a kit you already downloaded | `git -C /tmp/ai-kit pull` |
+| See which version you downloaded | `cat /tmp/ai-kit/ai/VERSION` |
+| Remove the downloaded kit | `rm -rf /tmp/ai-kit` |
+
+Keep the leading `/` in `/tmp/ai-kit`. Without it the kit lands inside the project and shows up as an uncommitted change.
+
+### Install
+
+| Goal | Command |
+|---|---|
+| Start git in a project that has none | `git init` |
+| See what would be installed, without writing | `/tmp/ai-kit/ai/install.sh --dry-run` |
+| Install for Claude Code | `/tmp/ai-kit/ai/install.sh --tool claude` |
+| Install for Cursor | `/tmp/ai-kit/ai/install.sh --tool cursor` |
+| Install for both | `/tmp/ai-kit/ai/install.sh --tool both` |
+| Install into another folder | `/tmp/ai-kit/ai/install.sh --tool claude /path/to/project` |
+| Install although the project has uncommitted changes or no commit yet | `/tmp/ai-kit/ai/install.sh --tool claude --force` |
+| Show the installer's options | `/tmp/ai-kit/ai/install.sh --help` |
+| Save the installed files | `git add -A && git commit -m "install ai kit"` |
+
+### Update
+
+| Goal | Command |
+|---|---|
+| Get the newest kit | `git -C /tmp/ai-kit pull` |
+| See what an update would change | `/tmp/ai-kit/ai/install.sh --update --dry-run` |
+| Update the project | `/tmp/ai-kit/ai/install.sh --update` |
+| Update although the project has uncommitted changes | `/tmp/ai-kit/ai/install.sh --update --force` |
+| See which version the project has | `sed -n 2p .context/kit.lock` |
+
+An update keeps the tool chosen at install; pass `--tool` only to change it.
+
+### In the agent: setup
+
+| Goal | Command |
+|---|---|
+| Fill the profile and the rules after install | `project-setup` |
+| Report what is empty or out of date, writing nothing | `project-setup check` |
+| Write or refresh every unit README | `unit-readme all` |
+| Update the READMEs of units whose code changed | `unit-readme` |
+| Update one unit's README | `unit-readme <unit>` |
+| List behavior that has no test, writing nothing | `unit-tests check` |
+| Write the missing tests of one unit | `unit-tests <unit>` |
+| Go through every unit, one at a time | `unit-tests all` |
+
+### In the agent: release pipeline
+
+| Step | Command |
+|---|---|
+| 1. Write the brief | `release-brief` plus your notes, the version and the feature names |
+| 2. Write the work order | `release-plan <version>` |
+| 3. Write the code, tests and docs | `release-implement <version>` |
+| 4. Review against the plan | `release-review <version>` |
+| 5. Write the report and changelog | `release-reports <version>` |
+| A small fix in one feature | `release-fix` plus what is wrong |
+
+Start each step in a new session. Sign the brief and the plan before the next step.
+
 ## Install
 
 You need `git` and `bash`. The project must be a git repository with no uncommitted changes, so that the install is one clean diff you can review or undo.
 
-1. Get the kit at the version you want:
+1. Get the kit. Add `--branch v<version>` to get one tagged version instead of the latest:
 
    ```bash
-   git clone --depth 1 --branch v<version> <kit-repo-url> /tmp/ai-kit
+   git clone --depth 1 https://github.com/AhmedTahaMohamedeen/ai_skills.git /tmp/ai-kit
    ```
 
 2. From the project's root, run the installer:
