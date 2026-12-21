@@ -35,7 +35,7 @@ If one of the files in this table is missing, stop and tell the user the install
 
 ## Structure: a preset, or what the code has
 
-Before step 2, ask one question: which structure the project uses. Offer the presets listed in the kit's `stacks/README.md`, marking the one that matches the build files, and **keep what the code has**. A project with no source files gets presets only.
+Before step 2, ask one question: which structure the project uses. Offer the presets listed in `.context/_templates/stacks/README.md` (the installer puts the kit's `stacks/` folder there), marking the one that matches the build files, and **keep what the code has**. A project with no source files gets presets only.
 
 - **Keep what the code has**: the flow below, unchanged.
 - **A preset, no code yet**: copy the preset's `architecture-standards.md` and `testing-standards.md` over the installed rules (a minimal preset has no testing rule: fill the installed one from the user's answers). Start the profile from the preset's `profile.md`, each row a **guess**, and ask for `product` and the names the preset leaves open (`<app>`, `<base>`). Steps 6 to 9 have no code to read: write the briefing from the preset, leave the feature index empty and write no topic files.

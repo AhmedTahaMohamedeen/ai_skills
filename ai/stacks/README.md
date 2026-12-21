@@ -2,6 +2,8 @@
 
 A preset is a ready answer to "how should this project be built", chosen at setup. `project-setup` copies it into the project; after that the files belong to the project.
 
+In the kit this folder is `stacks/`. In a project the installer puts it at `.context/_templates/stacks/`.
+
 | Preset | Architecture rule | Testing rule | Status |
 |---|---|---|---|
 | `flutter` | feature slices, BLoC, GetIt, GoRouter, no use-case layer | `flutter_test`, hand-written fakes | full |
