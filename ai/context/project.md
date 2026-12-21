@@ -4,7 +4,7 @@ Installed at `.context/project.md`. The shared skills and rules read their proje
 
 The `project-setup` skill fills every row from the repository. Write `none` when a key does not apply. Do not put secrets here.
 
-**Status** is `unknown` (not filled yet), `found` (a file in the repository shows it), `guess` (typical for the stack, not confirmed) or `confirmed` (the user said so). A skill that needs a `guess` row asks the user before relying on it.
+**Status** is `unknown` (not filled yet), `found` (a file in the repository shows it), `guess` (typical for the stack, not confirmed), `confirmed` (the user said so) or `default` (the kit's own value for this stack). A skill that needs a `guess` row asks the user before relying on it. A `default` row is used without asking; the user may edit it at any time.
 
 ## Core
 
@@ -43,4 +43,4 @@ Notes:
 - `test_example` is one existing test whose shape new tests should follow.
 - `test_rule` is the installed testing rule: test levels, doubles, naming. Skills read it when they plan, write or review tests.
 - `local_only_files` are machine-local files that reviews ignore and never edit.
-- `review_focus` lists the mistakes this stack makes most often. `release-review` checks them in every review.
+- `review_focus` lists the mistakes this stack makes most often, separated by semicolons. `release-review` checks them in every review. `project-setup` copies it from the stack's preset and does not ask about it. Add a line when the same mistake shows up in the project more than once; remove one that does not apply.
