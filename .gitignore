@@ -1,0 +1,17 @@
+# This repository publishes the kit only: the ai/ folder.
+# Everything else at the root is ignored: the test projects (android/, backend/,
+# flutter/, web/), the local agent setup (.claude/, .context/, AGENTS.md, docs/)
+# and editor files.
+
+# Ignore everything at the root...
+/*
+
+# ...except the kit and the repository's own files.
+!/ai/
+!/.gitignore
+!/.gitattributes
+!/README.md
+
+# Machine files, at any depth.
+.DS_Store
+.idea/

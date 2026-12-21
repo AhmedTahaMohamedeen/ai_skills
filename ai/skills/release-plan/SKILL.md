@@ -1,0 +1,64 @@
+---
+name: release-plan
+description: >-
+  Use when a technical brief is signed and the user asks to plan it, names the
+  release-plan skill, or points at a technical-brief.md that has no
+  technical-plan.md yet. Runs after release-brief and before any code.
+---
+
+# Release plan
+
+Turn a signed brief into a work order that `release-implement` can execute step by step. Then stop.
+
+Invoke: `release-plan <version>`, plus a feature name only if several briefs exist for that version and the user wants a subset.
+
+**Project values.** `{key}` is a row in the project profile, `.context/project.md`. Read it first. If a key this skill needs is empty, ask the user.
+
+**Paths.** `<name>` is a feature folder from `docs/features/README.md`; a nested feature is `<parent>/<child>`. Feature packet: `docs/features/<name>/updates/<packet>/`, where `<packet>` is `<version>` or an increment `<version>.<n>`. Layout and freeze rules: `docs/updates/README.md`. **Finding packets.** A version's packets are the rows of its collector: read that table for the packet names, then test the files in each packet folder. Listing one feature's `updates/` folder is allowed. Take nothing else about a feature from the collector.
+
+Writes `docs/features/<name>/updates/<packet>/technical-plan.md` from `docs/updates/_templates/technical-plan.md`. Next: the user signs the plan by answering its open questions and saying it is approved; replace `not yet` on the **Signed** line with that date then, and end every open question with "answered <date>". After that `release-implement`.
+
+Infer the packet from the invoke (a version, a feature name or the path of a brief), else the open file path, else a packet that has a `technical-brief.md` and no `technical-plan.md`. If the invoke names an increment, plan that increment only, not the frozen base packet.
+
+## Flow
+
+1. Read each target `technical-brief.md`. If its **Signed** line has no date, stop and ask the user to sign the brief first. (A brief in the older form, `**Status:** signed (<date>)`, is signed.) A dated brief is signed with all its open questions: one marked "not asked" or "accepted with the approval" counts as answered. Honor **in scope**, **out of scope**, **acceptance**, **unit tests** and **constraints**. Do not change the brief.
+2. Discover the existing feature (named paths only; **do not glob `docs/`**): the Discovery list in the `release-brief` skill, plus the source types the unit README already names.
+3. Map the brief's bullets onto **current code**: what exists, what to add, what not to touch. Name an intended new type only when the brief requires it. Follow `{architecture_rule}` for layers and naming. If the brief needs something the rule's usual pattern would not deliver, the brief wins: plan what the brief needs and record the difference under **Open questions**.
+4. Record the **Base** and the **Baseline**: the commit the work starts from. `release-review` diffs against it. If the brief, the unit README or other docs are uncommitted, tell the user: committing them before implementation keeps the review diff to this packet's work. Do not commit yourself. Then run `{build_command}` and, if tests exist, `{test_command}` for this feature and `{test_command_all}`, and record what they print at Base (the issue count and each issue, the passed / failed counts). Measure the same way every other command a **Done when** check uses. Where the tool prints no counts, take them from `{test_results}`; where it prints issues only when it really recompiles, say so in the Baseline. These commands only read the code. If one cannot run (dependencies not installed), ask the user before installing; if it still cannot run, write "not measured" and make measuring it the first work-order step. Install from the project's lock file; if the lock file is not in the repository, say so in the Baseline, because another machine may resolve different versions. When the packet adds the project's first tests, or the first test of a kind (UI, integration), also check that such a test can compile: a clean static check does not prove it.
+5. Write one `technical-plan.md` per named brief. Drop the template's header block and delete empty sections. Every work-order step must be something `release-implement` can execute in order.
+6. Stop.
+
+## Plan must include
+
+- **Base** — commit or tag the implementation starts from.
+- **Baseline** — what `{build_command}` and the tests print at Base. A **Done when** check never asks for a cleaner result than the Baseline: write "no issues beyond the Baseline", or scope the command to the files this packet touches.
+- **Work order** — numbered steps: test setup first if the project needs it, then each code change with the tests that prove it, starting from the layer nearest the data, then living docs. For a bug fix, the tests that prove the fix come before the fix and are run once to fail; the step says which tests must fail and how. Write those tests so they compile before the fix (compare whole values, not a member the fix adds); a test that cannot compile before the fix goes in the step that makes it compile, and the plan says it was never seen failing. A step that leaves tests failing on purpose names them in its **Done when**. Each step has **Serves** (the `AC-n` it delivers) and **Done when** (a check anyone can run: a named test passes, a symbol exists in a file, a command prints a value). Every criterion in the brief is served by at least one step and proved by at least one test.
+- **Reuse** — existing types and screens to keep, each hook point written as `[File.ext:symbol]` after you have opened the file and seen the symbol.
+- **Add or change** — the files and types this packet adds or edits, one row each. Leave out layers that do not change.
+- **Testing** — the whole test design for this packet, so the implementer writes tests from the plan and decides nothing. Levels, doubles and naming follow `{test_rule}`:
+  - **Setup:** if the project lacks a test framework, a test folder or a run command, the plan adds them as the first work-order step, including the command that installs dependencies, and names the values for the four test rows of the profile (`test_command`, `feature_tests`, `test_results`, `test_example`).
+  - **Unit tests:** for every `AC-n`, the case the criterion states, plus a failure or edge case where it has one. Each row has its test file and given / when / then. IDs are two digits (`UT-01`), and each test's name starts with its ID in a form the language allows (`ut01_…`), so a name filter matches one test.
+  - **Other automated tests**, IDs `AT-01`. The criterion decides the level: what a screen shows or sends needs a UI or widget test; a flow that crosses units needs an integration test; an endpoint needs an API test. Plan that test whenever `{test_rule}` lists the level for this project. If the project does not have the level, or the test would need a device, write the criterion under **Manual checks** or **Not tested** with that reason; do not leave the section empty without one.
+  - **Test data and doubles:** fixtures, fakes and mocks to create or reuse.
+  - **Manual checks** for criteria no automated test can prove, and **Not tested** with the reason.
+  - Each test is a work-order step placed with the code it proves, not a single step at the end.
+- **Living docs** — unit README if structure changes; `guide/` only if user-visible; `data-format.md` / `api.md` only if formats or HTTP change. Name any other project doc this packet makes false (an agent instruction file, the root README) so the user can decide who updates it.
+- **Version** — `{version_file}` is not changed by this packet unless the brief says so.
+- **Do not touch** — the brief's out of scope as named paths; for a file that must be edited, the named parts of it that stay as they are.
+- **Open questions** — every choice the brief does not settle that changes what the user sees or what the brief says: the question, the reading used, and "not answered". All are answered before the plan is signed. A choice inside the code (a file name, the shape of a fake) is yours: list it under **Decisions** with one line of reason. The plan leaves the implementer no decision: write the exact form, not "or X if the tool rejects it".
+
+Link the brief. Do not paste architecture, dependency-injection graphs or living READMEs.
+
+## Hard stops
+
+- Do not implement. Do not create source files.
+- Do not write a check you assumed would pass. A **Done when** check is either run now and seen, or names the test that will be written. A check on a doc quotes the text that must appear or be gone, not its position.
+- Do not rewrite `technical-brief.md`. If the brief and the code disagree, record it under **Open questions** and still plan from the brief.
+- Write only `technical-plan.md`. The report and the changelog belong to `release-reports`. The product collector is unchanged: a plan does not change the packet's row.
+- Plan only what the brief named. No extra features or UX.
+- Keep the project's structure. New files go next to files of the same kind. Do not plan to move, rename or reorganise files or folders, or to add a layer, unless the brief asks for exactly that.
+- Do not glob `docs/`.
+- If an unresolved brief **Open question** changes the how: ask it, with the answer you recommend, then write the plan with the answer recorded.
+
+Question bank for gaps that block the how: [questions.md](questions.md).
