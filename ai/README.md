@@ -14,10 +14,10 @@ From an empty project to the first finished feature. Run the terminal commands f
    git init && git add -A && git commit -m "Initial project"
    ```
 
-2. **Download the kit.** `v0.5.0` is a tagged version; use the newest one from the [releases page](https://github.com/AhmedTahaMohamedeen/ai_skills/releases). If `/tmp/ai-kit` is left from an earlier download, remove it first with `rm -rf /tmp/ai-kit`.
+2. **Download the kit.** `v0.5.2` is a tagged version; use the newest one from the [releases page](https://github.com/AhmedTahaMohamedeen/ai_skills/releases). If `/tmp/ai-kit` is left from an earlier download, remove it first with `rm -rf /tmp/ai-kit`.
 
    ```bash
-   git clone --depth 1 --branch v0.5.0 https://github.com/AhmedTahaMohamedeen/ai_skills.git /tmp/ai-kit
+   git clone --depth 1 --branch v0.5.2 https://github.com/AhmedTahaMohamedeen/ai_skills.git /tmp/ai-kit
    ```
 
 3. **Install it.** This is for Claude Code. For another tool, see **Tools**; for every tool, use `--tool all`.
