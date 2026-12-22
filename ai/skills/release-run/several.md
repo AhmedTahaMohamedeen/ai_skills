@@ -64,7 +64,7 @@ Read the state of each packet from git, then go on from there:
 |---|---|
 | no branch `release/<version>-<name>` | starting the packet, when it is free to start |
 | the branch exists and is not merged | the table in `SKILL.md`, read in that branch; the start commit is the newest `Start:` line in its commits, else the merge base with the release branch. Make the worktree again if it is gone |
-| merged, no `report.md` | Report, when every packet has ended |
+| merged, and the collector row links no `report.md` | Report, when every packet has ended |
 
 ## Last report
 

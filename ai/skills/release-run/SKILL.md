@@ -29,16 +29,17 @@ The only place this skill may ask. Do it at once, while the user is still there,
 1. **Signatures.** The **Signed** line of the packet's brief and plan each has a date (an older `**Status:** signed (<date>)` counts). You never sign for the user.
 2. **The plan is closed.** No open question without an answer, and a **Ready to run** section. For a plan written before that section existed, read the plan for open choices yourself; settle those inside the code, and ask the ones that change what the user sees.
 3. **Tools.** Subagents are available. Run `{build_command}` and the plan's test commands once, so that a missing tool or a permission prompt shows up now and not at night.
-4. **Tree.** `git status --short`, leaving out `{local_only_files}`. This version's docs that come before code (brief, plan, collector, changelog stubs) are yours to commit, as `docs(<name>): <packet> brief and plan`. Files of a stopped run are handled by the table below. Any other changed file is a line in the message: the user commits it or puts it aside.
+4. **Tree.** `git status --short`, leaving out `{local_only_files}`. This version's docs that come before code (brief, plan, collector, changelog stubs) are yours to commit, as `docs(<name>): <packet> brief and plan`. Files of a stopped run are handled by the table below. The `review.md`, `report.md` and report-stage docs of a packet whose collector row links its `report.md` were left for the user by an earlier run (the docs are the changelog, the collector and the files the report's **Living docs** lists): when a packet of this run still has to be implemented, they are yours to commit too, as `docs(<name>): <packet> review and report`, because `release-implement` starts only on a clean tree; otherwise leave them and name them in the last report. Any other changed file is a line in the message: the user commits it or puts it aside. Make the commits of this check last: after check 5 has chosen the branch, and only when every check holds.
 5. **Branch.** If `HEAD` is on `{default_branch}` or detached: switch to `release/<version>` if it exists and holds this packet's commits; if it exists for something else, create `release/<version>-2`; else create `release/<version>`, from `HEAD`. On any other branch, stay there.
 
 When all of it holds, tell the user in two lines that the run has started, on which branch, and that they can leave. Ask nothing after this line.
 
-**Where to start.** Read it from the files and git, so that a run that was cut off can be started again:
+**Where to start.** Read it from the files and git, so that a run that was cut off can be started again. A source commit is one that changes files matching `{source_globs}`, tests or build files; one that changes only Markdown files is not.
 
 | State | Start at |
 |---|---|
-| `report.md` exists | nothing to do; say so |
+| `report.md` exists, and the collector row links it | nothing to do; say so |
+| `report.md` exists, and the collector row does not link it | Report: tell the subagent that this is a report that was cut off, not a frozen one, and that it finishes it |
 | no source commits after the plan's **Base** | Implement (changed files that the plan lists are a stopped run; `release-implement` resumes it) |
 | source commits after Base, no `review.md` | Review |
 | `review.md` does not name the packet's newest source commit | Review: it was written before the last fix |
@@ -76,7 +77,7 @@ You commit, not the subagents: after Implement, and after each Fix.
 - Messages: `feat(<name>): <packet> <goal in a few words>`, and `fix(<name>): <packet> review round <n>`. If the project's history uses another form, follow it, but keep the packet and `review round <n>`.
 - The body lists the stage's **Decided** and **Not delivered or not verified** lines, so that they outlive this session.
 - If a commit hook fails on this packet's files (format, lint), start a subagent to fix that, and commit again. If it fails for another reason, do not bypass it: leave the work uncommitted, tell the next stages to compare the working tree with **Base** and to skip the wrong-version proof, and put it first in the last report.
-- `review.md`, `report.md` and the docs the Report stage changed stay uncommitted for the user to read.
+- `review.md`, `report.md` and the docs the Report stage changed stay uncommitted for the user to read. A later run that has to implement another packet commits them first (**Tree**, above).
 
 ## When a stage goes wrong
 
