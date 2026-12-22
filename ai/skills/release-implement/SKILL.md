@@ -3,14 +3,15 @@ name: release-implement
 description: >-
   Use when the user says implement the brief or the plan, names the
   release-implement skill, or asks to code against a signed technical-brief.md
-  and technical-plan.md in a feature packet.
+  and technical-plan.md in a feature packet. Also when the user asks to apply
+  the fix task of a packet's review.md.
 ---
 
 # Release implement
 
 Execute a signed plan's work order: source code, unit tests and living docs. Then stop.
 
-Invoke: `release-implement <version>`, plus a feature name only if several briefs exist for that version and the user wants a subset.
+Invoke: `release-implement <version>`, plus a feature name only if several briefs exist for that version and the user wants a subset. Add `fix` to apply the review's fix task instead of the work order; see **Fix task**.
 
 **Project values.** `{key}` is a row in the project profile, `.context/project.md`. Read it first. Machine settings: when `.context/local.env` exists, load it in the same shell call as every profile command, from the repo root: `set -a; . .context/local.env; set +a; <command>`. If a key this skill needs is empty, ask the user.
 
@@ -38,6 +39,19 @@ Infer the packet from the invoke, else the open file path, else a packet that ha
    - every file a tool changed that the plan does not list (lock files, generated files).
 
    Say the work is done only if step 8 passed in this session. If you could not run a command, say which one and why; do not report success. If you stopped part-way, say at which step, give the output, and mark every criterion after it "not delivered".
+
+## Fix task
+
+With `fix`, the work is the **Fix task** in the packet's `review.md`, not the plan's work order. If there is no `review.md`, or its verdict is not Changes needed, stop and say so.
+
+1. Read the brief, the plan and `review.md`. The **Signed** check of step 1 applies. The Baseline comparison of step 2 does not, because the packet's code has landed; the plan's Baseline is still what step 8 compares with. The tree is clean apart from `{local_only_files}` and the packet's `review.md`; if source files are changed, stop and name them, unless the user says they are a stopped fix.
+2. Check each item against the code before changing anything. If an item is wrong, do not apply it: report it with the code that shows why.
+3. Do every item of the Fix task, and nothing else. For wrong behavior, write or correct the test first and see it fail the way the finding describes, then fix the code. A test the Fix task asks for is added even though the plan does not list it; for behavior that is already right, break the code once to see that the test fails, then restore it.
+4. If an item needs a change to the signed scope or acceptance, or to a path under **Do not touch**, stop and ask.
+5. Steps 4 to 8 apply to the files you change: structure, test rules, living docs and the final checks.
+6. Report one line per item: what changed, the test that proves it, and whether you saw that test fail. Then the build result and test counts from step 8, and the files changed.
+
+Do not edit `review.md`. The next `release-review` replaces it.
 
 ## Do not
 

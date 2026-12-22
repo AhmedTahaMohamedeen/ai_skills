@@ -33,4 +33,4 @@ Copy to `docs/features/<name>/updates/<packet>/review.md` with the **release-rev
 
 ## Fix task
 
-(Self-contained Markdown the user pastes to the implementing agent: context, exact files, what to change, acceptance, how to run tests. No references to the review chat.)
+(Self-contained Markdown for the implementing agent, which gets it from `release-implement <version> fix` or pasted by the user: context, exact files, what to change, acceptance, how to run tests. No references to the review chat.)

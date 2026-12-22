@@ -42,7 +42,7 @@ The stage is the files in the packet folder. Nothing else records it, so it cann
 | `technical-brief.md` | briefed | sign the brief, then `release-plan` |
 | + `technical-plan.md` | planned | sign the plan, then `release-implement` |
 | the same files, and source commits after the plan's **Base** | implemented | `release-review` |
-| + `review.md`, verdict Changes needed | reviewed, not approved | fix, then `release-review` again |
+| + `review.md`, verdict Changes needed | reviewed, not approved | `release-implement <version> fix`, then `release-review` again |
 | + `review.md`, verdict Approve or Approve with nits | reviewed | `release-reports` |
 | + `report.md` | reported, frozen | none |
 | `fix.md` alone | fixed, frozen | none |
@@ -88,9 +88,11 @@ If the **same** feature already has a report for this version, its next change i
 9. Freeze that feature's packet. Close docs/updates/<version>/README.md only when the version is closed.
 ```
 
+Steps 5 to 8 can run as one command, `release-run <version>`: it starts a new subagent for each step, repeats fix and review up to two times, and commits the code on a branch. `review.md` and the report are left for you to read and commit.
+
 A small fix skips all of this: `release-fix` does it in one session and writes one file, `fix.md`. It refuses a change that is too big for it.
 
-Run each step in a **new session**. The brief and the plan are the handoff between steps, so nothing depends on what an earlier chat remembers. Run `release-review` in a different session from `release-implement`, and with a different model or agent when you can: a reviewer that did not write the code does not share its assumptions.
+Run each step in a **new session** (a new subagent counts, which is how `release-run` does it). The brief and the plan are the handoff between steps, so nothing depends on what an earlier chat remembers. Run `release-review` in a different session from `release-implement`, and with a different model or agent when you can: a reviewer that did not write the code does not share its assumptions.
 
 Acceptance criteria are numbered in the brief (`AC-1`, `AC-2`, …) and traced by ID through the plan's steps, the tests, the review table and the report.
 

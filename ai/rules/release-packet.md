@@ -29,4 +29,4 @@ Which versions exist      →  docs/updates/CHANGELOG.md
 - **Older packets.** A packet reported with `implementation.md`, `testing.md` and the other separate files stays as it is and counts as reported. A collector or changelog that already exists in another shape keeps it: add your entry in that file's own style.
 - Do not paste architecture or living feature READMEs into a packet. Link them.
 
-Skills, in order: `release-brief`, `release-plan`, `release-implement`, `release-review`, `release-reports`. A small fix: `release-fix` alone.
+Skills, in order: `release-brief`, `release-plan`, `release-implement`, `release-review`, `release-reports`. `release-run` carries a signed plan through the last three, with fixes in between. A small fix: `release-fix` alone.

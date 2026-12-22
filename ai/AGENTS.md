@@ -22,7 +22,7 @@ Each briefing has a rule of the same name in the rules folder, loaded when a fil
 
 ## Skills
 
-The release pipeline runs in this order. Each skill writes its output and stops. The user signs the brief and the plan before the next step. How far a packet got is read from the files in its folder, not from a status line. Start each step in a new session; the packet files carry everything the next step needs.
+The release pipeline runs in this order. Each skill writes its output and stops. The user signs the brief and the plan before the next step. How far a packet got is read from the files in its folder, not from a status line. Start each step in a new session; the packet files carry everything the next step needs. `release-run` does this for steps 3 to 5 with one new subagent per step.
 
 | Step | Skill | Writes |
 |---|---|---|
@@ -36,6 +36,7 @@ Other skills:
 
 | Task | Skill |
 |---|---|
+| Run steps 3 to 5 in one go after the plan is signed: implement, review, fix the findings, report; commits on a branch | `release-run` |
 | A small fix in one feature, done in one session with one `fix.md` | `release-fix` |
 | Fill the project profile and the architecture rule after install | `project-setup` |
 | Update unit READMEs after code changed (for example after pulling another developer's work) | `unit-readme` |

@@ -4,6 +4,56 @@ Rules, skills, context files and doc templates that make a coding agent work the
 
 Works with Claude Code, Cursor, Codex and Antigravity.
 
+## Quick start
+
+From an empty project to the first finished feature. Run the terminal commands from the project's root.
+
+1. **Prepare git.** The installer needs a repository with no uncommitted changes. Skip this if the project already has one.
+
+   ```bash
+   git init && git add -A && git commit -m "Initial project"
+   ```
+
+2. **Download the kit.** `v0.4.0` is a tagged version; use the newest one from the [releases page](https://github.com/AhmedTahaMohamedeen/ai_skills/releases). If `/tmp/ai-kit` is left from an earlier download, remove it first with `rm -rf /tmp/ai-kit`.
+
+   ```bash
+   git clone --depth 1 --branch v0.4.0 https://github.com/AhmedTahaMohamedeen/ai_skills.git /tmp/ai-kit
+   ```
+
+3. **Install it.** This is for Claude Code. For another tool, see **Tools**; for every tool, use `--tool all`.
+
+   ```bash
+   /tmp/ai-kit/ai/install.sh --tool claude
+   ```
+
+4. **Commit the kit's files.**
+
+   ```bash
+   git add -A && git commit -m "Install ai kit"
+   ```
+
+5. **Set it up.** Open a new agent session inside the project and type:
+
+   ```text
+   project-setup
+   ```
+
+   It asks which structure the project uses. For a new project with no code, choose the preset that fits (`flutter`, `android`, `web` or `backend`). For a project with code, keep what the code has. Answer the other questions, approve the table, then commit the files.
+
+6. **Build the first feature.** Start each command in a new session, and commit after each one.
+
+   | Command | What you do after it |
+   |---|---|
+   | `release-brief` plus the feature's description and the version, such as 1.1.0 | read the brief, answer its questions, sign it |
+   | `release-plan 1.1.0` | read the plan, sign it |
+   | `release-implement 1.1.0` | try the app |
+   | `release-review 1.1.0` | if the verdict is Changes needed, run `release-implement 1.1.0 fix` and review again |
+   | `release-reports 1.1.0` | the feature is done |
+
+   After the plan is signed, `release-run 1.1.0` can do the last three in one session.
+
+7. **Run `project-setup` again** after the first feature, so the rules describe the real code and not the preset. Commit the files.
+
 ## What is in the kit
 
 | Folder | Goes to (in the project) | What it is |
@@ -104,9 +154,11 @@ An update keeps the tools chosen at install. Pass `--tool` only to change them, 
 | 3. Write the code, tests and docs | `release-implement <version>` |
 | 4. Review against the plan | `release-review <version>` |
 | 5. Write the report and changelog | `release-reports <version>` |
+| Steps 3 to 5 in one go, with fixes in between | `release-run <version>` |
+| Apply the fix task of a review | `release-implement <version> fix` |
 | A small fix in one feature | `release-fix` plus what is wrong |
 
-Start each step in a new session. Sign the brief and the plan before the next step.
+Start each step in a new session. Sign the brief and the plan before the next step. `release-run` starts after both are signed, gives each step its own subagent, and commits the code on a branch; it never pushes.
 
 ## Install
 
@@ -193,8 +245,8 @@ The release pipeline runs in this order. Each skill writes its output and stops.
 | 4 | `release-review` | the review |
 | 5 | `release-reports` | the report and the changelog |
 
-`release-fix` is for a small fix in one feature. The full list is in `AGENTS.md`.
+`release-run` does steps 3 to 5 in one go, with a new subagent for each. `release-fix` is for a small fix in one feature. The full list is in `AGENTS.md`.
 
 ## Changing the kit
 
-Edit the files here, then raise `VERSION` and tag the commit `v<version>`. A project keeps the version it installed until someone runs the update.
+Edit the files here, then raise `VERSION`, put the new number in step 2 of **Quick start**, and tag the commit `v<version>`. A project keeps the version it installed until someone runs the update.

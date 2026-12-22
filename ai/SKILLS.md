@@ -2,7 +2,7 @@
 
 ## Overview
 
-A set of 9 skills that make an AI coding agent work the same way in every project, from requirements to final report. A skill is a set of written instructions the agent follows for one type of task.
+A set of 10 skills that make an AI coding agent work the same way in every project, from requirements to final report. A skill is a set of written instructions the agent follows for one type of task.
 
 - **Tools:** Claude Code, Cursor, Codex and Antigravity.
 - **Stacks:** any stack. Ready structures are included for Android, Flutter, web and backend.
@@ -18,6 +18,7 @@ A set of 9 skills that make an AI coding agent work the same way in every projec
 | `release-implement` | Execute the signed plan | Code, tests and updated docs |
 | `release-review` | Check the result against the brief and plan | `review.md` |
 | `release-reports` | Document what was delivered | `report.md` and changelog |
+| `release-run` | Run implement, review, fixes and report in one go | All of the above, with commits on a branch |
 | `release-fix` | Make a small fix without the full pipeline | Fix, tests and `fix.md` |
 | `unit-readme` | Keep technical READMEs in line with the code | Unit `README.md` files |
 | `unit-tests` | Add missing tests to existing code | Tests, and a list of behavior left untested |
@@ -56,6 +57,10 @@ Reviews the work in a separate session from the one that wrote it. It compares t
 
 Brings the documentation up to date, then writes the final report: what was delivered, what slipped, test results and remaining gaps. It also updates the feature changelog and the version's summary page.
 
+### release-run: steps 3 to 5 in one go
+
+Starts once the plan is signed. Each step runs in its own new subagent, so the reviewer is never the one that wrote the code. If the review asks for changes, a subagent applies the fix task and another reviews again, up to two rounds. It commits the code on a branch, never pushes, and stops to ask the user when a step cannot go on.
+
 ## Supporting skills
 
 ### release-fix
@@ -78,4 +83,4 @@ Adds tests that capture how existing code behaves today, which makes later refac
 - **Traceability:** each acceptance criterion is followed from the brief to the plan, the test and the report.
 - **Evidence:** results come from commands that were run; anything not verified is reported as open.
 - **Controlled scope:** the agent does not restructure the project or add work that was not requested.
-- **No automatic commits:** the plan, review, report, fix and test skills leave committing to the user.
+- **No automatic commits:** only `release-run` commits, on a branch and never pushed; the plan, review, report, fix and test skills leave committing to the user.

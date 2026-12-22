@@ -79,12 +79,12 @@ Writes `docs/features/<name>/updates/<packet>/review.md` from `docs/updates/_tem
 (Facts the report must carry: proof result, slips, where the docs commit is, related tasks to mark resolved.)
 
 ## Fix task
-(Only if Changes needed. Self-contained Markdown the user pastes to the implementing agent: context, exact files, what to change, acceptance, how to run tests. No references to this chat.)
+(Only if Changes needed. Self-contained Markdown for the implementing agent, which gets it from `release-implement <version> fix` or pasted by the user: context, exact files, what to change, acceptance, how to run tests. No references to this chat.)
 ```
 
 ## Hard stops
 
-- Do not fix the code yourself unless the user asks. Write the fix task instead.
+- Do not fix the code yourself unless the user asks. Write the fix task instead. It lists every blocking finding; add a nit only if it sits in the lines the fix changes anyway.
 - Leave no trace: every temporary edit from step 7 is restored, and the tree ends as it started, plus `review.md`.
 - Do not commit, push, edit `{version_file}` or edit `{local_only_files}`.
 - Do not rewrite `technical-brief.md` or `technical-plan.md`. If they were wrong, say so in Findings.
