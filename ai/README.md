@@ -14,10 +14,10 @@ From an empty project to the first finished feature. Run the terminal commands f
    git init && git add -A && git commit -m "Initial project"
    ```
 
-2. **Download the kit.** `v0.4.0` is a tagged version; use the newest one from the [releases page](https://github.com/AhmedTahaMohamedeen/ai_skills/releases). If `/tmp/ai-kit` is left from an earlier download, remove it first with `rm -rf /tmp/ai-kit`.
+2. **Download the kit.** `v0.5.0` is a tagged version; use the newest one from the [releases page](https://github.com/AhmedTahaMohamedeen/ai_skills/releases). If `/tmp/ai-kit` is left from an earlier download, remove it first with `rm -rf /tmp/ai-kit`.
 
    ```bash
-   git clone --depth 1 --branch v0.4.0 https://github.com/AhmedTahaMohamedeen/ai_skills.git /tmp/ai-kit
+   git clone --depth 1 --branch v0.5.0 https://github.com/AhmedTahaMohamedeen/ai_skills.git /tmp/ai-kit
    ```
 
 3. **Install it.** This is for Claude Code. For another tool, see **Tools**; for every tool, use `--tool all`.
@@ -45,12 +45,12 @@ From an empty project to the first finished feature. Run the terminal commands f
    | Command | What you do after it |
    |---|---|
    | `release-brief` plus the feature's description and the version, such as 1.1.0 | read the brief, answer its questions, sign it |
-   | `release-plan 1.1.0` | read the plan, sign it |
+   | `release-plan 1.1.0` | check the read-back: one example per criterion, in plain words. Correct what is wrong, then sign the plan |
    | `release-implement 1.1.0` | try the app |
    | `release-review 1.1.0` | if the verdict is Changes needed, run `release-implement 1.1.0 fix` and review again |
    | `release-reports 1.1.0` | the feature is done |
 
-   After the plan is signed, `release-run 1.1.0` can do the last three in one session.
+   After the plan is signed, `release-run 1.1.0` can do the last three on its own, while you are away; see **Leave it running**.
 
 7. **Run `project-setup` again** after the first feature, so the rules describe the real code and not the preset. Commit the files.
 
@@ -154,11 +154,30 @@ An update keeps the tools chosen at install. Pass `--tool` only to change them, 
 | 3. Write the code, tests and docs | `release-implement <version>` |
 | 4. Review against the plan | `release-review <version>` |
 | 5. Write the report and changelog | `release-reports <version>` |
-| Steps 3 to 5 in one go, with fixes in between | `release-run <version>` |
+| Steps 3 to 5 in one go, for every signed plan of the version | `release-run <version>` |
+| The same for some features only | `release-run <version> <feature> <feature>` |
 | Apply the fix task of a review | `release-implement <version> fix` |
 | A small fix in one feature | `release-fix` plus what is wrong |
 
 Start each step in a new session. Sign the brief and the plan before the next step. `release-run` starts after both are signed, gives each step its own subagent, and commits the code on a branch; it never pushes.
+
+### Leave it running
+
+`release-run` asks nothing after it has started. `release-plan` closes every question before you sign, and `release-run` checks the rest in its first minutes, in one message.
+
+1. Sign the brief and the plan. Commit or put aside any other change.
+2. Let the agent run the commands listed under the plan's **Ready to run** without a prompt, and `git add` and `git commit`. In Claude Code, use auto mode or allow them in `.claude/settings.json`. A prompt nobody answers holds the run, and the kit cannot prevent that.
+3. Keep the machine awake and online.
+4. Type `release-run <version>` and wait for the line that says you can leave.
+
+**Several plans at once.** `release-run <version>` takes every signed packet of the version. The **Depends on** line of each plan sets the order: a packet starts when the ones it needs are finished, and independent packets run at the same time, two at most. Each is built on its own branch in its own folder under `.worktrees/`, then merged into the local `release/<version>` branch when its review approves it. Your main branch is not touched. Plan a packet that others need first, and sign all the plans before the run. Running two at once saves time, not usage.
+
+When something goes wrong, it decides by the brief and the plan, writes the decision down, and finishes the rest. It ends in one of two ways:
+
+| Ends as | What you find |
+|---|---|
+| finished | the code on a branch, `review.md` and `report.md`, with the decisions it took |
+| unfinished | the code on a branch and `review.md` with what is still open; no `report.md`, because a report freezes the packet. `release-run <version>` continues from there |
 
 ## Install
 
@@ -245,7 +264,7 @@ The release pipeline runs in this order. Each skill writes its output and stops.
 | 4 | `release-review` | the review |
 | 5 | `release-reports` | the report and the changelog |
 
-`release-run` does steps 3 to 5 in one go, with a new subagent for each. `release-fix` is for a small fix in one feature. The full list is in `AGENTS.md`.
+`release-run` does steps 3 to 5 in one go, with a new subagent for each and no questions on the way. `release-fix` is for a small fix in one feature. The full list is in `AGENTS.md`.
 
 ## Changing the kit
 

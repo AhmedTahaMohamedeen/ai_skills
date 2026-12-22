@@ -80,7 +80,7 @@ If the **same** feature already has a report for this version, its next change i
 1. release-brief                    ← feature brief(s) + a row in the collector
 2. You sign the new feature brief(s)
 3. release-plan <version>           ← technical-plan.md (work order; no source code)
-4. You sign the plan
+4. You read the read-back (one example per criterion), correct it, and sign the plan
 5. release-implement <version>
 6. Commit if the working tree is mixed
 7. release-review <version>         ← review.md; fix and re-review if changes are needed
@@ -88,7 +88,7 @@ If the **same** feature already has a report for this version, its next change i
 9. Freeze that feature's packet. Close docs/updates/<version>/README.md only when the version is closed.
 ```
 
-Steps 5 to 8 can run as one command, `release-run <version>`: it starts a new subagent for each step, repeats fix and review up to two times, and commits the code on a branch. `review.md` and the report are left for you to read and commit.
+Steps 5 to 8 can run as one command, `release-run <version>`: it starts a new subagent for each step, repeats fix and review while that closes findings (up to four times), and commits the code on a branch. It asks nothing after it has started, so the plan must be closed when you sign it. With several signed packets, the plans' **Depends on** lines set the order, and independent packets run at the same time. `review.md` and the report are left for you to read and commit.
 
 A small fix skips all of this: `release-fix` does it in one session and writes one file, `fix.md`. It refuses a change that is too big for it.
 

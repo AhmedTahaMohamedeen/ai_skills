@@ -10,11 +10,26 @@ Copy to `docs/features/<name>/updates/<packet>/technical-plan.md` with the **rel
 
 **Base:** (commit or tag the implementation starts from; `release-review` diffs against it. Name the files that are uncommitted at Base.)
 
+**Depends on:** none (or: `<name> <packet>`, for `[File.ext:Type.member]` as its plan names it. Add "Shares files with" and the packet and file when another open plan changes the same file. `release-run` orders the packets by this line.)
+
 **Baseline:** (what the build check and the tests print at Base: issue count with each issue, tests passed / failed for this feature and for the full run; whether the dependency lock file is in the repository; or "not measured" and why)
 
 ## Goal
 
 (One sentence from the brief.)
+
+## Read-back
+
+(What a fresh reader understood from the brief and the plan, in plain language. The user corrects it before signing. The brief and the work order decide; this section adds no scope.)
+
+- **What I will build:**
+- **What I will not do:**
+
+| Criterion | Example with real values | Proved by |
+|---|---|---|
+| AC-1 | (starting state → what the user does → what they see) | UT-01 |
+
+(Each screen that changes: a small text sketch, before and after. Leave out if no screen changes.)
 
 ## Current vs this packet
 
@@ -99,6 +114,14 @@ Everything needed to prove this packet, planned here and built by `release-imple
 
 (From the brief's out of scope — named paths.)
 
+## If something goes wrong
+
+(Risks of this packet you have a reason to expect. The implementer follows this without asking. Delete the section if there are none.)
+
+| If | Then |
+|---|---|
+| | |
+
 ## Decisions
 
 - (A choice inside the code, with one line of reason.)
@@ -106,6 +129,16 @@ Everything needed to prove this packet, planned here and built by `release-imple
 ## Open questions
 
 (Every choice the brief does not settle. Each one: the question, the reading used, and the answer or "not answered". All are answered before the plan is signed.)
+
+## Ready to run
+
+(Checked before signing. After this nobody is asked anything.)
+
+- No open choice in the plan: yes
+- Read by a fresh reader: (how many times; what it raised is answered in the plan)
+- Commands that ran on this machine: (every command the run uses, one per line)
+- Profile rows complete, none a guess: yes
+- Dependencies tried: (or "none added")
 
 ## Links
 

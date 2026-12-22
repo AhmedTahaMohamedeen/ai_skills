@@ -13,6 +13,8 @@ Execute a signed plan's work order: source code, unit tests and living docs. The
 
 Invoke: `release-implement <version>`, plus a feature name only if several briefs exist for that version and the user wants a subset. Add `fix` to apply the review's fix task instead of the work order; see **Fix task**.
 
+**Unattended.** When `release-run` started this stage, follow `release-run/unattended.md` (next to this skill's folder): it says what to do wherever this skill says to stop or ask.
+
 **Project values.** `{key}` is a row in the project profile, `.context/project.md`. Read it first. Machine settings: when `.context/local.env` exists, load it in the same shell call as every profile command, from the repo root: `set -a; . .context/local.env; set +a; <command>`. If a key this skill needs is empty, ask the user.
 
 **Paths.** `<name>` is a feature folder from `docs/features/README.md`, or a new feature that so far exists only as its packet folder under `docs/features/` (it joins that index when its code lands); a nested feature is `<parent>/<child>`. Feature packet: `docs/features/<name>/updates/<packet>/`, where `<packet>` is `<version>` or an increment `<version>.<n>`. Layout and freeze rules: `docs/updates/README.md`. **Finding packets.** A version's packets are the rows of its collector: read that table for the packet names, then test the files in each packet folder. Listing one feature's `updates/` folder is allowed. Take nothing else about a feature from the collector.

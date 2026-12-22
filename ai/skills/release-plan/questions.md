@@ -1,6 +1,6 @@
 # Question bank (plan)
 
-Fill from the brief and discovery first. Ask only gaps that block the **how**, 1–2 at a time. The brief already owns goal, in / out, acceptance.
+Fill from the brief and discovery first. Ask only gaps that block the **how**, all in one message (step 8), each with the answer you recommend. None may be left for the implementer. The brief already owns goal, in / out, acceptance.
 
 This skill is **plan only**. The brief is `release-brief`. Coding is `release-implement`. Reports are `release-reports`.
 

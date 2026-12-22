@@ -43,7 +43,7 @@ Takes the requirements in the user's own words, compares them with what the code
 
 ### 2. release-plan
 
-Turns the signed brief into numbered steps, each with the files involved, the criteria it serves and a check that shows it is done. It also designs the tests, lists what must not be touched, and records the build and test results before work starts.
+Turns the signed brief into numbered steps, each with the files involved, the criteria it serves and a check that shows it is done. It also designs the tests, lists what must not be touched, and records the build and test results before work starts. Before asking for the signature it closes every open question, has a fresh reader look for gaps, and says what to do if something goes wrong, so that nothing is left to ask later. A fresh reader then says in plain words what it would build, with one example per criterion, and the user corrects it before signing.
 
 ### 3. release-implement
 
@@ -59,7 +59,11 @@ Brings the documentation up to date, then writes the final report: what was deli
 
 ### release-run: steps 3 to 5 in one go
 
-Starts once the plan is signed. Each step runs in its own new subagent, so the reviewer is never the one that wrote the code. If the review asks for changes, a subagent applies the fix task and another reviews again, up to two rounds. It commits the code on a branch, never pushes, and stops to ask the user when a step cannot go on.
+Starts once the plan is signed. Each step runs in its own new subagent, so the reviewer is never the one that wrote the code. If the review asks for changes, a subagent applies the fix task and another reviews again, for as long as each round closes something, up to four. It commits the code on a branch and never pushes.
+
+It can run while the user is away: it checks everything that could need them before it starts, and asks nothing after that. When something goes wrong it decides by the brief and the plan, records the decision, and finishes the rest. What it could not deliver is reported as open, never as done.
+
+With several signed plans it works out the order: a plan that needs another waits for it, and independent plans run at the same time, two at most, each on its own branch. Finished ones are merged into a local release branch.
 
 ## Supporting skills
 

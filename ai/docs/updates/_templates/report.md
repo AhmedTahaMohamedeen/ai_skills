@@ -17,6 +17,13 @@ Copy to `docs/features/<name>/updates/<packet>/report.md` with the **release-rep
 
 ## Intentional deviations
 
+## Decided during the run
+
+(Only after `release-run`. Choices made without the user.)
+
+| Question | Chosen | Why | To change it |
+|---|---|---|---|
+
 ## Touch list
 
 (Areas in this feature, not a file dump.)
