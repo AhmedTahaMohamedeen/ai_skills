@@ -19,11 +19,11 @@ Human index               →  docs/features/<name>/README.md
 
 The unit README next to the code is the **only** place for layers, entry points, data sources and data flow. Units are listed in `{unit_readmes}`.
 
-Structure: a layer map or structure, then `## Contract` with Interface, Invariants, Side effects, Verification and Known gaps. Each contract line ends with an anchor, `[File.ext:symbol]`, naming the code that proves it. The repo-root README uses `## System blueprint` instead of `## Contract`. A subfolder gets a section in its unit README, not a file of its own.
+Structure: a layer map or structure, then `## Contract` with Interface, Invariants, Side effects, Verification and Known gaps. Each contract line ends with an anchor, `[File.ext:symbol]` (a member is written with its type, `[File.ext:Type.member]`), naming the code that proves it. The repo-root README uses `## System blueprint` instead of `## Contract`. A subfolder gets a section in its unit README, not a file of its own.
 
-Template: `docs/features/_templates/unit-readme.md`. To write or update one, use the `unit-readme` skill.
+Template: `docs/features/_templates/unit-readme.md`. To write or update one outside a release packet, use the `unit-readme` skill; `release-implement` and `release-fix` write theirs directly from the template.
 
-A unit without a README gets one when the user runs the `unit-readme` skill for it, or the first time the unit is structurally touched. Do not create READMEs for untouched units as a side effect of another task.
+A unit without a README gets one when the user runs the `unit-readme` skill for it, or the first time the unit is structurally touched: a source file is added, moved or removed in it, or its interface changes. An edit to a build file alone does not count. Do not create READMEs for untouched units as a side effect of another task.
 
 ## Guide (how it is used)
 

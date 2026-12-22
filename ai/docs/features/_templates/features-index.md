@@ -39,4 +39,4 @@ Do not copy folder trees or dependency-injection wiring into these files. Do not
 |---|---|---|---|
 | `<name>` | — | yes / no | yes / no |
 
-(Write the name as plain code until `docs/features/<name>/README.md` exists; then make it a link. **Nested** lists child features built like a feature of their own, or `—`.)
+The name is plain code until `docs/features/<name>/README.md` exists; then it is a link. **Nested** lists child features built like a feature of their own, or `—`. A project with no features yet has no rows.

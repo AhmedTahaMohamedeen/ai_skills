@@ -36,7 +36,7 @@ Bring the `README.md` of every changed unit back in line with the code. Run it; 
    - add what is new: types, entry points, storage names, network hosts, folders;
    - remove what is gone, and remove a **Known gaps** line the code has fixed;
    - leave lines that are still true exactly as they are.
-   A unit with no README gets a new one from the template. An existing README keeps its own sections and its old anchors; only the lines you write follow the rules below.
+   A unit with no README gets a new one from the template. An existing README keeps its own sections and its old anchors; only the lines you write follow the rules below. The exception is an anchor that names a member without its type (`[File.kt:fetch]`): rewrite it as `Type.member` when you check that line.
    **Other units.** For every symbol or file the change deleted or renamed, search the other unit READMEs and fix the lines that name it. Fix nothing else in a unit you did not check.
 4. **Index.** In `docs/features/README.md`, set the unit's **Unit README** column to `yes` when you create its README.
 5. **Record.** After a plain run or `unit-readme all`, write the `HEAD` commit hash to `.context/unit-readme-checked`. A one-unit run does not write it: the other units have not been checked.
@@ -44,7 +44,7 @@ Bring the `README.md` of every changed unit back in line with the code. Run it; 
 
 ## Writing rules
 
-- **Anchors.** A contract line ends with the code that proves it: `[File.ext:symbol]`. No line numbers.
+- **Anchors.** A contract line ends with the code that proves it: `[File.ext:symbol]` (a member is written with its type, `[File.ext:Type.member]`). No line numbers.
   - The symbol is a top-level name (`OrderStatus`) or `Type.member` for a member (`OrderRepository.fetchOrders`).
   - Use the bare file name when it is unique in the repo; otherwise add enough of the path to make it unique (`orders/orders_module.ext`).
   - An anchor may point to a file in another unit when that is where the proof is.

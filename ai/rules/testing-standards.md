@@ -34,7 +34,7 @@ Delete the rows the project does not have.
 |---|---|---|---|
 | Domain logic (use cases, policies, validators) | unit | fake repository | the returned value or failure |
 | Data (repository implementations, mappers) | unit | fake data source | the mapped entity; the failure for each transport or storage error |
-| State holder | unit | fake use case or repository | the sequence of states, and each one-off effect |
+| State holder | unit | fake use case or repository | the whole state after each event, the states in between when a criterion names one (loading), and each one-off effect |
 | Screen | UI or widget | a state value passed in | what is shown, and the action sent |
 | App wiring, navigation, injection | not unit-tested | | reviewed by reading |
 
@@ -54,7 +54,7 @@ Project choice: `<fill: fakes, mocks or both; the mocking library; where shared 
 
 - One behavior per test. The name says the condition and the expected result.
 - Body in three parts: given, when, then.
-- A test from a release packet starts its name with the plan's ID (`ut01_…`, `at01_…`) and names its criterion (`AC-1`). A test from `release-fix` names its packet and criterion (`1.2.0.3 AC-1`). A test written by `unit-tests` starts with `ct01_…` and names the contract line it proves.
+- A test from a release packet starts its name with the plan's ID (`ut01_…`, `at01_…`) and names its criterion (`AC-1`); in an increment packet the criterion carries the packet (`1.2.0.1 AC-1`). A test from `release-fix` names its packet and criterion (`1.2.0.3 AC-1`). A test written by `unit-tests` starts with `ct01_…` and names the contract line it proves.
 - Compare whole values where the type allows it, not one field at a time.
 
 Project conventions: `<fill: test file name, test class or group name, test name form, where a test file sits relative to its source file>`

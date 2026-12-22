@@ -13,7 +13,7 @@ The light path: one small fix, one session, one file. Agree the fix with the use
 
 Invoke: `release-fix` plus what is wrong. Name the feature if known.
 
-**Project values.** `{key}` is a row in the project profile, `.context/project.md`. Read it first. Packet layout: `docs/updates/README.md`.
+**Project values.** `{key}` is a row in the project profile, `.context/project.md`. Read it first. Machine settings: when `.context/local.env` exists, load it in the same shell call as every profile command, from the repo root: `set -a; . .context/local.env; set +a; <command>`. Packet layout: `docs/updates/README.md`.
 
 ## When it fits
 
@@ -35,7 +35,7 @@ If the work outgrows these limits part-way, stop, say which limit, and offer `re
 5. **Fix.** Follow `{architecture_rule}`. Keep the structure: no moved, renamed or new files beyond the tests.
 6. **Check.** Run the feature's tests, the tests of each other unit the fix touched, `{test_command_all}` and `{build_command}`: all tests pass, no issue that was not in the Baseline. If a check fails for a reason outside this fix, stop and report it; do not fix other code or weaken a test.
 7. **Unit README.** Update every line the fix made untrue, in the same change, wherever it sits, in the README of each unit the fix touched; add the tests to Verification; remove the Known gaps line the fix closes, and add one for a limit the fix has.
-8. **Write `fix.md`** from `docs/updates/_templates/fix.md` in a new packet `docs/features/<name>/updates/<packet>/`. List `docs/updates/` and the feature's `updates/` folder: the open version is the newest one under `docs/updates/` (none: ask the user for the version), and `<packet>` is the next number after the feature's existing packets of that version, in their naming (`1.2.0.1` when there is none). Add one section to the feature `CHANGELOG.md` (from `_templates/feature-changelog.md` if missing), linking `fix.md`, and one row to the collector `docs/updates/<version>/README.md` with Result `fix: <one line>`, in the table's own shape, if the file exists. Write nothing else under `docs/`.
+8. **Write `fix.md`** from `docs/updates/_templates/fix.md` in a new packet `docs/features/<name>/updates/<packet>/`. List `docs/updates/` and the feature's `updates/` folder: the open version is the newest one under `docs/updates/` (none: ask the user for the version), and `<packet>` is the next number after the feature's existing packets of that version, in their naming (`1.2.0.1` when there is none). Add one section to the feature `CHANGELOG.md` (from `_templates/feature-changelog.md` if missing; then also add the `updates/` row to the feature's page `docs/features/<name>/README.md` if it lacks it), linking `fix.md`, and one row to the collector `docs/updates/<version>/README.md` with Result `fix: <one line>`, in the table's own shape, if the file exists. Write nothing else under `docs/`.
 9. **Report.** The criteria and the test that proves each, the counts from step 6, the files changed, what is still open. Nothing is committed.
 
 ## Do not

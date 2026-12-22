@@ -1,6 +1,6 @@
 # Feature index page (template)
 
-Copy to `docs/features/<name>/README.md`. One purpose sentence and links only. List only the files that exist; delete the other rows. This page is never a second source of truth.
+Copy to `docs/features/<name>/README.md`. One purpose sentence and links only. List only the files that exist; delete the other rows. The `updates/` row is added by the skill that writes `updates/CHANGELOG.md` (`release-reports` or `release-fix`). This page is never a second source of truth.
 
 # <name>
 

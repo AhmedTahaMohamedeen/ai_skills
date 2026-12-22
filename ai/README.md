@@ -179,7 +179,7 @@ The installer records what it wrote in `.context/kit.lock` (the kit version and 
 
 Then run `project-setup check` in the agent. It reports what the new version expects that the project does not have yet, and writes nothing.
 
-`project-setup` writes the real globs into the `paths` line (`globs` in Cursor and `.agents/`) of the `feature-readme` rule. That counts as a change in the project, so an update skips that file and lists it.
+`project-setup` writes the real globs into the `paths` line (`globs` in Cursor and `.agents/`) of the `feature-readme` rule. An update keeps that line and replaces the rest of the rule. A rule whose text was changed in the project is skipped and listed like any other file.
 
 ## Use
 

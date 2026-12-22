@@ -25,7 +25,7 @@ Copy to `docs/features/<name>/updates/<packet>/report.md` with the **release-rep
 
 | File | Status |
 |---|---|
-| (unit README, guide, …) | updated during implementation / updated at report time / not affected |
+| (unit README, guide, …) | updated during implementation / updated at report time / checked at report time, no change / not affected |
 
 ## PRs / commits
 
@@ -39,16 +39,9 @@ Copy to `docs/features/<name>/updates/<packet>/report.md` with the **release-rep
 
 | ID | Criterion | Case | Description | Result |
 |---|---|---|---|---|
-| UT-01 or AT-01 (the plan's IDs) | AC-1 | | What is set up, what runs, what is expected. | Automated: `TestName` / Manual this version / Gap |
+| UT-01, AT-01 or MC-01 (the plan's IDs) | AC-1 | | What is set up, what runs, what is expected. | Automated: `TestName` / Manual this version / Gap |
 
 (Every `AC-n` from the brief appears in at least one row. A criterion nothing tested is a row with Result = Gap. Test names exist under `{feature_tests}`.)
-
-### Manual QA (this version)
-
-| Scenario | Steps | Expected |
-|---|---|---|
-
-(Only runs recorded this version.)
 
 ### Gaps
 

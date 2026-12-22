@@ -12,7 +12,7 @@ description: >-
 
 Write tests that pin down what a unit's code does **today**, so a later change that alters the behavior fails a test. The unit README's contract is the list of behaviors. These tests do not judge whether the behavior is right, and they change no source code. Then stop.
 
-**Project values.** `{key}` is a row in the project profile, `.context/project.md`. Read it first. A **unit** is one entry of `{unit_readmes}`. Test conventions: `{test_rule}`.
+**Project values.** `{key}` is a row in the project profile, `.context/project.md`. Read it first. Machine settings: when `.context/local.env` exists, load it in the same shell call as every profile command, from the repo root: `set -a; . .context/local.env; set +a; <command>`. A **unit** is one entry of `{unit_readmes}`. Test conventions: `{test_rule}`.
 
 | Invoke | Does |
 |---|---|

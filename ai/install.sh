@@ -339,6 +339,27 @@ while IFS='|' read -r src dest convert; do
     continue
   fi
   cur_sha="$(sha "$TARGET/$dest")"
+  # A rule where only the globs line differs from what the kit installed was not
+  # really changed: project-setup filled it. Compare without that line and carry
+  # the project's globs into the new version.
+  if [ "$MODE" = "update" ] && [ "$cur_sha" != "$new_sha" ]; then
+    case "$src" in rules/*.md)
+      g="$(rule_globs "$TARGET/$dest")"
+      kit_g="$(rule_globs "$KIT_DIR/$src")"
+      if [ -n "$g" ] && [ "$g" != "$kit_g" ]; then
+        render_rule "$TARGET/$dest" "$fmt" "$kit_g" > "$TMP/plain"
+        plain_sha="$(sha "$TMP/plain")"
+        if [ "$plain_sha" = "$new_sha" ]; then
+          n_same=$((n_same + 1)); echo "$new_sha  $dest" >> "$NEW_LOCK"; continue
+        fi
+        if [ "$plain_sha" = "$(locked_sha "$dest")" ]; then
+          render_rule "$KIT_DIR/$src" "$fmt" "$g" > "$rendered"
+          place "$rendered" "$dest"; say "update" "$dest  (kept the project's globs)"; n_written=$((n_written + 1))
+          echo "$new_sha  $dest" >> "$NEW_LOCK"; continue
+        fi
+      fi ;;
+    esac
+  fi
   if [ "$cur_sha" = "$new_sha" ]; then
     n_same=$((n_same + 1))
     echo "$new_sha  $dest" >> "$NEW_LOCK"
@@ -366,7 +387,15 @@ done < "$TMP/plan"
 if [ "$MODE" = "update" ]; then
   grep -E '^[0-9a-f]{64}  ' "$LOCK" | sed 's/^[0-9a-f]*  //' | while IFS= read -r d; do
     if ! cut -d'|' -f2 "$TMP/plan" | grep -Fxq "$d"; then
-      [ -f "$TARGET/$d" ] && say "gone" "$d  (no longer in the kit; delete it by hand if unused)"
+      if [ -f "$TARGET/$d" ]; then
+        why="no longer in the kit"
+        case "$d" in
+          .claude/*) [ "$HAS_CLAUDE" -eq 1 ] || why="for a tool you left out of --tool" ;;
+          .cursor/*) [ "$HAS_CURSOR" -eq 1 ] || why="for a tool you left out of --tool" ;;
+          .agents/*) [ "$HAS_AGENTS" -eq 1 ] || why="for a tool you left out of --tool" ;;
+        esac
+        say "gone" "$d  ($why; delete it by hand if unused)"
+      fi
     fi
   done
 fi

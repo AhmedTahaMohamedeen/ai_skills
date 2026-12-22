@@ -22,14 +22,14 @@ Use the lowest level that can prove the behavior.
 |---|---|---|
 | Use case | fake `I*Repository` | the returned `FailureOrData` |
 | Repository implementation, mapper | fake data source | the entity; the `KFailure` for each transport or storage error |
-| ViewModel | fake repository behind real use cases | the sequence of `UiState` values, and each `UiEffect` |
+| ViewModel | fake repository behind real use cases | the whole `UiState` after each event, the states in between when a criterion names one (loading), and each `UiEffect` |
 | Hilt modules, navigation | not unit-tested | reviewed by reading |
 
 Tools: JUnit 4 and `kotlinx-coroutines-test`.
 
 ## 3. Test doubles
 
-- Hand-written **fakes** that implement the domain interface, in the feature's test folder. A fake that returns scripted results in order is named `Scripted<Name>`.
+- Hand-written **fakes** that implement the domain interface, in the feature's test folder. A collaborator that is already plain in-memory Kotlin with no IO is used as it is; do not write a fake that copies it. A fake that returns scripted results in order is named `Scripted<Name>`.
 - No mocking library unless the project already uses one.
 - Assert on a call count only when the call is the behavior.
 
@@ -38,7 +38,7 @@ Tools: JUnit 4 and `kotlinx-coroutines-test`.
 - Test class: `<Type>Test`, in the same package as the type, under `src/test`.
 - One behavior per test. The name says the condition and the expected result.
 - Body in three parts: given, when, then. Compare whole data-class values.
-- A test from a release packet starts with the plan's ID (`ut01_…`) and names its criterion. One from `release-fix` names its packet and criterion. One from `unit-tests` starts with `ct01_…`.
+- A test from a release packet starts with the plan's ID (`ut01_…`) and names its criterion; in an increment packet the criterion carries the packet (`1.2.0.1 AC-1`). One from `release-fix` names its packet and criterion. One from `unit-tests` starts with `ct01_…`.
 
 ## 5. Determinism
 

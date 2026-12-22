@@ -2,7 +2,7 @@
 
 Copy to the unit's folder as `README.md` with the **unit-readme** skill. A unit is one entry of `{unit_readmes}` in `.context/project.md`. This file is the only place that says how the unit is built. Every line must be true of the code today.
 
-**Anchors.** A contract line ends with the place that proves it, written `[File.ext:symbol]`: the file name and the function, type or constant. Use a symbol, not a line number, so the anchor survives edits. Several anchors may follow one line.
+**Anchors.** A contract line ends with the place that proves it, written `[File.ext:symbol]` (a member is written with its type, `[File.ext:Type.member]`): the file name and the function, type or constant. Use a symbol, not a line number, so the anchor survives edits. Several anchors may follow one line. A line about a non-code file names the element or key: `[AndroidManifest.xml:application]`, `[strings.xml:app_name]`. A line that states an absence ("Network: none") has no anchor.
 
 Delete a section that has nothing to say. Usage journeys go in the guide; formats go in `data-format.md`; history goes in version packets.
 
@@ -116,6 +116,8 @@ Module: `<module id, namespace, build constraints>`
 
 Dependencies: (other units and external artifacts this unit depends on, and where they resolve from.)
 
+(In the Contract, **Interface** is what other units or the system start from: exported types and functions, or for an app module its entry points, such as the application class and the launcher activity.)
+
 ## Structure
 
 ```text
@@ -130,7 +132,7 @@ Dependencies: (other units and external artifacts this unit depends on, and wher
 
 ## Contract
 
-(Same five parts as Shape 1: Interface, Invariants, Side effects, Verification, Known gaps.)
+(Same parts as Shape 1: Interface, Invariants, Side effects, Verification, Known gaps. A part with nothing to say is deleted, here as in Shape 1.)
 
 ---
 

@@ -1,8 +1,8 @@
 # Technical plan (template)
 
-Copy to `docs/features/<name>/updates/<version>/technical-plan.md` with the **release-plan** skill (after the brief is signed, before coding). Scoped to **this packet**. Delete empty sections. No dependency-injection graphs or copied architecture. Link the brief and living docs. `release-implement` executes the work order; do not implement here. **Signed** says `not yet` until the user approves, then becomes the date.
+Copy to `docs/features/<name>/updates/<packet>/technical-plan.md` with the **release-plan** skill (after the brief is signed, before coding). Scoped to **this packet**. Delete empty sections. No dependency-injection graphs or copied architecture. Link the brief and living docs. `release-implement` executes the work order; do not implement here. **Signed** says `not yet` until the user approves, then becomes the date.
 
-# Technical plan — <name> <version>
+# Technical plan — <name> <packet>
 
 **Signed:** not yet
 
@@ -33,7 +33,7 @@ Copy to `docs/features/<name>/updates/<version>/technical-plan.md` with the **re
 
 ## Reuse
 
-(Existing types and screens to keep. Name each hook point as `[File.ext:symbol]` so the implementer does not have to search for it.)
+(Existing types and screens to keep. Name each hook point as `[File.ext:symbol]` (a member is written with its type, `[File.ext:Type.member]`) so the implementer does not have to search for it.)
 
 ## Add or change
 
@@ -50,12 +50,12 @@ Everything needed to prove this packet, planned here and built by `release-imple
 
 ### Setup
 
-(Only if something is missing: the test framework or dependency to add, the test folder, helper files, and the command that runs the tests. Write "nothing to add" if the project already has it.)
+(Only if something is missing: the test framework or dependency to add, the test folder, helper files, the command that runs the tests, and build setup the product code needs first. Write "nothing to add" if the project already has it.)
 
 - **Add:**
 - **Install with:** (and the tracked files that command rewrites, if any)
 - **Run with:**
-- **Profile rows:** `feature_tests` = ; `test_command` = ; `test_results` = ; `test_example` =
+- **Profile rows:** (only the test rows that change) `feature_tests` = ; `test_command` = ; `test_results` = ; `test_example` =
 
 ### Unit tests
 
@@ -76,8 +76,9 @@ Everything needed to prove this packet, planned here and built by `release-imple
 
 (For criteria no automated test can prove: the steps in the running app and the expected result.)
 
-| Proves | Steps | Expected |
-|---|---|---|
+| ID | Proves | Steps | Expected |
+|---|---|---|---|
+| MC-01 | | | |
 
 ### Not tested
 

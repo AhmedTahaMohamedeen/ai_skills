@@ -72,6 +72,33 @@ _state.value = loginUseCase(params).fold(
 typealias FailureOrData<T> = Kaiser<KFailure, T>
 ```
 
+`Kaiser` is the project's own two-case result type, not a library. A project that does not have these files yet adds them with its first feature, as written here, and adds `KFailure` cases as features need them:
+
+```kotlin
+// core/helpers/Kaiser.kt
+sealed class Kaiser<out L, out R> {
+    data class Left<L>(val value: L) : Kaiser<L, Nothing>()
+    data class Right<R>(val value: R) : Kaiser<Nothing, R>()
+
+    fun <B> fold(isLeft: (L) -> B, isRight: (R) -> B): B = when (this) {
+        is Left -> isLeft(value)
+        is Right -> isRight(value)
+    }
+}
+
+fun <L, R> left(error: L): Kaiser<L, R> = Kaiser.Left(error)
+fun <L, R> right(data: R): Kaiser<L, R> = Kaiser.Right(data)
+
+// core/failures/KFailure.kt
+sealed class KFailure {
+    data class BadParameters(val errors: Map<String, String>) : KFailure()
+    data class Error(val error: String) : KFailure()
+}
+
+// core/helpers/TypeDef.kt
+typealias FailureOrData<T> = Kaiser<KFailure, T>
+```
+
 - `left(KFailure.…)` is a failure, `right(data)` a success. The ViewModel folds the result into `UiState`.
 - `KFailure` is one sealed type in `core/failures/`. Add cases there; no second error type per feature.
 - No `Result<T>` and no exceptions as control flow across the ViewModel, use-case or repository boundary.
@@ -105,12 +132,14 @@ Shared UI: `shared/composables`, `shared/theme`, `shared/router` (route constant
 
 - Dagger Hilt only. App-wide modules in `core/di`; per feature in `features/<name>/presentation/di`, binding the interface to its implementation with `@Binds`.
 - Implementations carry `@Inject constructor`. Screens get a ViewModel with `hiltViewModel()`.
+- The `@HiltAndroidApp` Application class and the activity sit in the base package. A feature's `@Binds` module installs in `SingletonComponent` unless the binding needs a narrower scope.
 - UI is Compose only: no new XML layout, Fragment or `View` subclass for product UI.
 
 ## 7. Concurrency
 
 - Never `GlobalScope`. Use `viewModelScope`, `coroutineScope` or an injected scope.
 - Repository and data-source methods are `suspend` or `Flow`, and switch to IO inside the data layer with an injected dispatcher (`@IoDispatcher`). No hardcoded `Dispatchers.*` in a ViewModel.
+- A repository that only holds data in memory does no IO: it needs no data source, no `data/models` and no dispatcher.
 - Derive state from a cold flow with `stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), initial)`.
 
 ## 8. Keep the existing structure

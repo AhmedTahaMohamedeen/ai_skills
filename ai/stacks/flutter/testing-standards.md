@@ -41,7 +41,7 @@ Tools: `flutter_test` only. Bloc states are collected from `bloc.stream`.
 - Test file: `<source file>_test.dart`, in `test/` under the same path the source has in `lib/`.
 - One `group` per type, one behavior per `test`. The name says the condition and the expected result.
 - Body in three parts: given, when, then. Compare whole `Equatable` values.
-- A test from a release packet starts with the plan's ID (`ut01_…`) and names its criterion. One from `release-fix` names its packet and criterion. One from `unit-tests` starts with `ct01_…`.
+- A test from a release packet starts with the plan's ID (`ut01_…`) and names its criterion; in an increment packet the criterion carries the packet (`1.2.0.1 AC-1`). One from `release-fix` names its packet and criterion. One from `unit-tests` starts with `ct01_…`.
 
 ## 5. Determinism
 

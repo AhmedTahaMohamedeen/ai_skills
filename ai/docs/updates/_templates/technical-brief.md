@@ -1,8 +1,8 @@
 # Technical brief (template)
 
-Copy to `docs/features/<name>/updates/<version>/technical-brief.md` with the **release-brief** skill (before coding). Scoped to **this feature**. Delete empty sections. No folder trees, dependency-injection graphs, or copied architecture. Link living docs instead. The product collector `docs/updates/<version>/README.md` gets one row for this packet, not a copy of this file. **Signed** records the user's approval only: it says `not yet` until the user approves, then the skill that hears the approval replaces it with the date. It is not a status and is not edited after the code lands.
+Copy to `docs/features/<name>/updates/<packet>/technical-brief.md` with the **release-brief** skill (before coding). Scoped to **this feature**. Delete empty sections. No folder trees, dependency-injection graphs, or copied architecture. Link living docs instead. The product collector `docs/updates/<version>/README.md` gets one row for this packet, not a copy of this file. **Signed** records the user's approval only: it says `not yet` until the user approves, then the skill that hears the approval replaces it with the date. It is not a status and is not edited after the code lands.
 
-# Technical brief — <name> <version>
+# Technical brief — <name> <packet>
 
 **Signed:** not yet
 
@@ -38,11 +38,11 @@ Copy to `docs/features/<name>/updates/<version>/technical-brief.md` with the **r
 
 ## Open questions
 
-(Anything the notes do not settle. Each one: the question, the reading assumed, and the answer or "not answered". All are answered before the brief is signed.)
+(Anything the notes do not settle. Each one: the question, the reading assumed, then "not answered" until the brief is signed. At signing each ends with `Answered <date>: <the answer>`, or `Answered <date>: reading accepted with the approval`.)
 
 ## Links
 
 - In-code README:
 - Usage guide:
 - Other living docs:
-- [This feature’s changelog](../CHANGELOG.md)
+- This feature’s changelog: `../CHANGELOG.md` (not written yet; make it a link once the file exists)

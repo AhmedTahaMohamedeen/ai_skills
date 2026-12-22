@@ -38,5 +38,7 @@ How it is built: [unit README](<relative path to the unit README>).
 
 ## Testing and support
 
+(Keep this section only if at least one of the two files exists; list only those that do.)
+
 - Manual QA matrix: [testing.md](../testing.md)
 - Symptoms and recovery checks: [troubleshooting.md](../troubleshooting.md)
